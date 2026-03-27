@@ -1,0 +1,378 @@
+/* Estilos inspirados na Netflix */
+
+/* Variáveis de cores para Dark Mode */
+:root[data-theme="dark"] {
+    --bg-color: #000;
+    /* fundo preto para dark mode */
+    --text-color: #fff;
+    /* texto branco para dark mode */
+    --subtitle-color: #ccc;
+    /* cor de texto secundário para dark mode */
+    --border-color: #62016e;
+    /* cor de borda para dark mode */
+    --tertiary-color: #888;
+    /* cor terciária para dark mode */
+}
+
+/* Variáveis de cores para Light Mode */
+:root[data-theme="light"] {
+    --bg-color: #f5f5f5;
+    /* fundo claro para light mode */
+    --text-color: #000;
+    /* texto preto para light mode */
+    --subtitle-color: #666;
+    /* cor de texto secundário para light mode */
+    --border-color: #e50914;
+    /* cor de borda para light mode */
+    --tertiary-color: #999;
+    /* cor terciária para light mode */
+}
+
+/* Força cor preta para o subtítulo no light mode */
+:root[data-theme="light"] main h2 {
+    color: #000 !important;
+    /* força preto no light mode */
+}
+
+* {
+    margin: 0;
+    /* remove espaçamento padrão */
+    padding: 0;
+    /* remove espaçamento interno padrão */
+    box-sizing: border-box;
+    /* inclui padding e border no tamanho total do elemento */
+}
+
+body {
+    background-color: var(--bg-color);
+    /* fundo que muda entre dark e light */
+    color: var(--text-color);
+    /* texto que muda entre dark e light */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    /* tipografia neutra e legível */
+    min-height: 100vh;
+    /* garante altura mínima de 100% da viewport */
+    display: flex;
+    /* layout flexível para centralizar conteúdo */
+    flex-direction: column;
+    /* empilha itens verticalmente */
+    justify-content: center;
+    /* centra no eixo principal */
+    align-items: center;
+    /* centra no eixo cruzado */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* transição suave ao trocar tema */
+}
+
+header {
+    text-align: center;
+    /* centraliza textos do cabeçalho */
+    margin-bottom: 2rem;
+    /* espaço abaixo do cabeçalho */
+}
+
+#theme-toggle {
+    position: fixed;
+    /* fixa o botão na tela */
+    top: 1rem;
+    /* espaço do topo */
+    right: 1rem;
+    /* espaço da direita */
+    padding: 0.5rem 1rem;
+    /* espaçamento interno */
+    font-size: 1rem;
+    /* tamanho do texto */
+    background-color: var(--bg-color);
+    /* fundo que muda entre dark e light */
+    color: var(--text-color);
+    /* cor que muda entre dark e light */
+    border: 2px solid var(--border-color);
+    /* borda que muda entre dark e light */
+    border-radius: 5px;
+    /* cantos arredondados */
+    cursor: pointer;
+    /* indica interatividade */
+    transition: all 0.3s ease;
+    /* transição suave */
+    z-index: 999;
+    /* fica acima de outros elementos */
+    font-weight: 600;
+    /* texto em negrito */
+}
+
+#theme-toggle:hover {
+    transform: scale(1.05);
+    /* aumenta um pouco ao passar o mouse */
+    box-shadow: 0 0 15px var(--border-color);
+    /* adiciona sombra com cor da borda */
+}
+
+header h1 {
+    font-size: 3rem;
+    /* tamanho grande do título */
+    font-weight: 700;
+    /* negrito */
+    margin-bottom: 0.5rem;
+    /* espaço abaixo do título */
+}
+
+header p {
+    font-size: 1.2rem;
+    /* tamanho do subtítulo */
+    color: var(--subtitle-color);
+    /* cor clara para texto secundário */
+}
+
+main h1 {
+    font-size: 4rem;
+    /* tamanho grande para logo */
+    font-weight: 900;
+    /* extra negrito */
+    color: #e50914;
+    /* vermelho Netflix */
+    text-align: center;
+    /* centralizado */
+    margin-bottom: 1rem;
+    /* espaço abaixo */
+    letter-spacing: -0.05em;
+    /* ajusta espaçamento das letras */
+    text-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+    /* sombra sutil */
+}
+
+main h2 {
+    font-size: 2rem;
+    /* tamanho do subtítulo */
+    font-weight: 400;
+    /* peso normal */
+    color: #fff;
+    /* branco */
+    text-align: center;
+    /* centralizado */
+    margin-bottom: 2rem;
+    /* espaço abaixo */
+}
+
+.profiles {
+    display: flex;
+    /* container com filas */
+    gap: 2rem;
+    /* espaçamento entre perfis */
+    flex-wrap: wrap;
+    /* permite quebra em telas pequenas */
+    justify-content: center;
+    /* centralização horizontal */
+    list-style: none;
+    /* remove bullets da lista */
+    margin: 0;
+    /* remove margem padrão */
+    padding: 0;
+    /* remove padding padrão */
+}
+
+.profiles li {
+    list-style: none;
+    /* remove bullets dos itens */
+    margin: 0;
+    /* remove margem */
+    padding: 0;
+    /* remove padding */
+}
+
+.profiles ol {
+    list-style: none;
+    /* remove numeração da lista ordenada */
+    margin: 0;
+    /* remove margem */
+    padding: 0;
+    /* remove padding */
+    display: flex;
+    /* mantém flex para o item interno */
+    justify-content: center;
+    /* centraliza */
+}
+
+.profile {
+    cursor: pointer;
+    /* indica interatividade */
+    transition: transform 0.3s ease, filter 0.3s ease;
+    /* animação suave */
+    text-align: center;
+    /* alinha texto no centro */
+}
+
+.profile {
+    text-decoration: none;
+    color: inherit;
+}
+
+.profile figcaption {
+    color: inherit;
+}
+
+.profile:hover {
+    transform: scale(1.1);
+    /* aumenta ao passar o mouse */
+    filter: brightness(1.2);
+    /* clareia ao passar o mouse */
+}
+
+.profile figure {
+    margin: 0;
+    /* zera margem padrão do FIGURE */
+}
+
+.profile img {
+    width: 150px;
+    /* largura fixa do avatar */
+    height: 150px;
+    /* altura fixa do avatar */
+    border-radius: 50%;
+    /* deixa a imagem circular */
+    object-fit: cover;
+    /* mantém proporção cobrindo área */
+    border: 3px solid transparent;
+    /* borda inicial invisível */
+    transition: border-color 0.3s ease;
+    /* animação de borda suave */
+}
+
+.profile:hover img {
+    border-color: #62016e;
+    /* borda roxa Netflix ao hover */
+}
+
+.profile figcaption {
+    margin-top: 1rem;
+    /* espaço acima da legenda */
+    font-size: 1.1rem;
+    /* tamanho do texto da legenda */
+    font-weight: 500;
+    /* peso médio */
+}
+
+footer {
+    text-align: center;
+    /* centraliza o conteúdo do rodapé */
+    padding: 1rem;
+    /* espaçamento interno */
+    font-size: 0.9rem;
+    /* tamanho levemente menor */
+    color: #888;
+    /* texto mais discreto */
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    main h1 {
+        font-size: 2.5rem;
+        /* reduz título em mobiles pequenos */
+    }
+
+    main h2 {
+        font-size: 1.5rem;
+        /* reduz subtítulo */
+    }
+
+    .profiles {
+        gap: 1rem;
+        /* reduz espaçamento */
+    }
+
+    .profile img {
+        width: 100px;
+        /* reduz avatar */
+        height: 100px;
+        /* reduz avatar */
+    }
+
+    .profile figcaption {
+        font-size: 1rem;
+        /* reduz legenda */
+    }
+}
+
+@media (max-width: 768px) {
+    main h1 {
+        font-size: 3rem;
+        /* reduz título em mobiles/tablets */
+    }
+
+    main h2 {
+        font-size: 1.8rem;
+        /* reduz subtítulo */
+    }
+
+    .profiles {
+        gap: 1.5rem;
+        /* espaçamento intermediário */
+        flex-direction: column;
+        /* perfis na vertical em telas menores */
+        align-items: center;
+        /* centraliza itens verticalmente */
+    }
+
+    .profile img {
+        width: 120px;
+        /* avatar médio */
+        height: 120px;
+        /* avatar médio */
+    }
+
+    .profile figcaption {
+        font-size: 1rem;
+        /* legenda menor */
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    main h1 {
+        font-size: 3.5rem;
+        /* título médio para tablets */
+    }
+
+    main h2 {
+        font-size: 2.2rem;
+        /* subtítulo médio */
+    }
+
+    .profiles {
+        gap: 2rem;
+        /* espaçamento padrão */
+    }
+
+    .profile img {
+        width: 140px;
+        /* avatar um pouco maior */
+        height: 140px;
+        /* avatar um pouco maior */
+    }
+}
+
+@media (min-width: 1025px) {
+    main h1 {
+        font-size: 4.5rem;
+        /* título grande para desktops */
+    }
+
+    main h2 {
+        font-size: 2.5rem;
+        /* subtítulo grande */
+    }
+
+    .profiles {
+        gap: 2.5rem;
+        /* espaçamento maior */
+        max-width: 800px;
+        /* limita largura para não espalhar demais */
+        flex-wrap: nowrap;
+        /* força perfis em uma linha horizontal */
+    }
+
+    .profile img {
+        width: 160px;
+        /* avatar maior */
+        height: 160px;
+        /* avatar maior */
+    }
+}
